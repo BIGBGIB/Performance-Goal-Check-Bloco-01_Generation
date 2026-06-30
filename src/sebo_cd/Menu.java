@@ -4,11 +4,13 @@ import java.util.InputMismatchException;
 import java.util.Optional;
 import java.util.Scanner;
 
-public class Menu {
 
-	public static void main(String[] args) {
-		
-		
+import sebo_cd.controller.ProdutoController;
+import sebo_cd.model.CD;
+import sebo_cd.model.Produto;
+import sebo_cd.util.Sobre;
+
+public class Menu {
 
 		private static final Scanner leia = new Scanner(System.in);
 		private static final ProdutoController produtoController = new ProdutoController();
@@ -114,17 +116,17 @@ public class Menu {
 
 		public static void cadastrarProduto() {
 
-			System.out.print("Informe o artista do Artista: ");
+			System.out.print("Informe o nome do Artista: ");
 			String artista = leia.nextLine();
 			System.out.print("Infome o nome do Álbum: ");
 			String album = leia.nextLine();
 			System.out.print("Digite o tipo do Gênero (1 - POP | 2 - GOSPEL | 3 - FOLK POP | 4 - INDIE FOLK"
-					+ "| 5 - K-POP | 6 - COUNTRY | 7 - INFANTIL | 8 - NACIONAL)");
+					+ "| 5 - K-POP | 6 - COUNTRY | 7 - INFANTIL | 8 - NACIONAL): ");
 			int genero = leia.nextInt();
-			System.out.print("Digite o tipo do Estado do CD (1 - NOVO | 2 - SEMINOVO | 3 - USADO");
+			System.out.print("Digite o tipo do Estado do CD (1 - NOVO | 2 - SEMINOVO | 3 - USADO): ");
 			int estado = leia.nextInt();
 			leia.nextLine();
-
+			produtoController.criarProduto(new CD(produtoController.gerarId(), artista, album, genero, estado));
 		}
 		
 		public static void procurarProdutoPorId() {
@@ -198,6 +200,15 @@ public class Menu {
 				
 				genero = entrada.isEmpty() ? genero : Integer.parseInt(entrada);
 				System.out.printf("Gênero atual: %d%n", genero);
+				
+				//Atualiza o estado ou mantém o atual
+				System.out.printf("\nEstado atual: %d%nDigite o tipo do Estado (1 - NOVO | 2 - SEMINOVO | 3 - USADO)", estado);
+				entrada = leia.nextLine();
+				
+				estado = entrada.isEmpty() ? estado : Integer.parseInt(entrada);
+				System.out.printf("Estado atual: %d%n", estado);
+				
+				produtoController.atualizarProduto(new CD(id, artista, album, genero, estado));
 				
 			} else {
 				System.out.printf("\nO CD de ID (%d) não foi encontrado!", id);
