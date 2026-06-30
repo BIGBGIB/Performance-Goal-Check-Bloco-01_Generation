@@ -32,8 +32,10 @@ public class Menu {
 				System.out.println("            1 - Cadastrar Novo CD                    ");
 				System.out.println("            2 - Listar todos os CDs                  ");
 				System.out.println("            3 - Buscar CD por ID                     ");
-				System.out.println("            4 - Atualizar dados de um CD             ");
-				System.out.println("            5 - Deletar CD                           ");
+				System.out.println("            4 - Buscar CD por Gênero                 ");
+				System.out.println("            5 - Buscar CD por Estado                 ");
+				System.out.println("            6 - Atualizar dados de um CD             ");
+				System.out.println("            7 - Deletar CD                           ");
 				System.out.println("            0 - Sair                                 ");
 				System.out.println("                                                     ");
 				System.out.println("*****************************************************");
@@ -46,7 +48,7 @@ public class Menu {
 					leia.nextLine();
 				} catch(InputMismatchException e) {
 					opcao = -1;
-					System.out.println("\nDigite um número inteiro entre 0 e 6");
+					System.out.println("\nDigite um número inteiro entre 0 e 7Voltou e não  ");
 					leia.nextLine();
 				}
 				
@@ -75,11 +77,21 @@ public class Menu {
 					keyPress();
 					break;
 				case 4:
+					System.out.println("Buscar CD por Gênero");
+					buscarPorGenero();
+					keyPress();
+					break;
+				case 5:
+					System.out.println("Buscar CD por Estado");
+					buscarPorEstado();
+					keyPress();
+					break;
+				case 6:
 					System.out.println("Atualizar dados de um CD");
 					atualizarProduto();
 					keyPress();
 					break;
-				case 5:
+				case 7:
 					System.out.println("Deletar CD");
 					deletarProduto();
 					keyPress();
@@ -99,14 +111,14 @@ public class Menu {
 		}
 		
 		public static void criarProdutosTeste() {
-			produtoController.criarProduto(new CD (produtoController.gerarId(), "Jonas Brothers", "Lines, Vines and Trying Times", 1, 2));
-			produtoController.criarProduto(new CD (produtoController.gerarId(), "Ellas", "Clássicos da Música Cristã", 2, 3));
-			produtoController.criarProduto(new CD (produtoController.gerarId(), "Colbie Caillat", "Coco", 3, 1));
-			produtoController.criarProduto(new CD (produtoController.gerarId(), "Never Shout Never", "What Is Love?", 4, 1));
-			produtoController.criarProduto(new CD (produtoController.gerarId(), "Zion-t", "Eat", 5, 1));
-			produtoController.criarProduto(new CD (produtoController.gerarId(), "Lady Antebellum", "Golden", 6, 2));
-			produtoController.criarProduto(new CD (produtoController.gerarId(), "Palavra Cantada", "Canções Curiosas", 7, 3));
-			produtoController.criarProduto(new CD (produtoController.gerarId(), "Cine", "Flashback", 8, 3));
+			produtoController.criarProduto(new CD (produtoController.gerarId(1, 2), "Jonas Brothers", "Lines, Vines and Trying Times", 1, 2));
+			produtoController.criarProduto(new CD (produtoController.gerarId(2, 3), "Ellas", "Clássicos da Música Cristã", 2, 3));
+			produtoController.criarProduto(new CD (produtoController.gerarId(3, 1), "Colbie Caillat", "Coco", 3, 1));
+			produtoController.criarProduto(new CD (produtoController.gerarId(4, 1), "Never Shout Never", "What Is Love?", 4, 1));
+			produtoController.criarProduto(new CD (produtoController.gerarId(5, 1), "Zion-t", "Eat", 5, 1));
+			produtoController.criarProduto(new CD (produtoController.gerarId(6, 2), "Lady Antebellum", "Golden", 6, 2));
+			produtoController.criarProduto(new CD (produtoController.gerarId(7, 3), "Palavra Cantada", "Canções Curiosas", 7, 3));
+			produtoController.criarProduto(new CD (produtoController.gerarId(8, 3), "Cine", "Flashback", 8, 3));
 		}
 	 
 
@@ -126,7 +138,7 @@ public class Menu {
 			System.out.print("Digite o tipo do Estado do CD (1 - NOVO | 2 - SEMINOVO | 3 - USADO): ");
 			int estado = leia.nextInt();
 			leia.nextLine();
-			produtoController.criarProduto(new CD(produtoController.gerarId(), artista, album, genero, estado));
+			produtoController.criarProduto(new CD(produtoController.gerarId(genero, estado), artista, album, genero, estado));
 		}
 		
 		public static void procurarProdutoPorId() {
@@ -214,6 +226,29 @@ public class Menu {
 				System.out.printf("\nO CD de ID (%d) não foi encontrado!", id);
 			}
 			
+		}
+		
+
+		public static void buscarPorGenero() {
+			
+			System.out.printf("\nGêneros: 1 - POP | 2 - GOSPEL | 3 - FOLK POP | 4 - INDIE FOLK\"\r\n"
+					                 + "| 5 - K-POP | 6 - COUNTRY | 7 - INFANTIL | 8 - NACIONAL)");
+			System.out.print("Digite o tipo do gênero que deseja buscar: ");
+			int genero = leia.nextInt();
+			leia.nextLine();
+			
+			produtoController.listarPorGenero(genero);
+		}
+		
+
+		public static void buscarPorEstado() {
+			
+			System.out.printf("\nEstados: 1 - NOVO | 2 - SEMINOVO | 3 - USADO)");
+			System.out.print("Digite o tipo do produto: ");
+			int estado = leia.nextInt();
+			leia.nextLine();
+			
+			produtoController.listarPorEstado(estado);
 		}
 		
 

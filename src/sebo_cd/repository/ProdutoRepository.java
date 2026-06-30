@@ -12,4 +12,8 @@ public void consultarProdutoPorId(int id);
 public void atualizarProduto(Produto produto);
 public void deletarProduto(int id);
 
+// Métodos Extras
+public void listarPorGenero(int genero);
+public void listarPorEstado(int estado);
+
 }

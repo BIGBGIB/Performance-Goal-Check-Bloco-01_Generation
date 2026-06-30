@@ -1,8 +1,5 @@
 package sebo_cd.model;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public abstract class Produto {
 	
 	int id;
